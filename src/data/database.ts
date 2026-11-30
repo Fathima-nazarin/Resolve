@@ -1,11 +1,12 @@
 import Dexie, { type Table } from 'dexie'
-import type { CheckIn, Habit, ProgressEntry, Resolution } from '../domain/types'
+import type { CheckIn, Habit, ProgressEntry, Resolution, ResolutionReview } from '../domain/types'
 
 export class ResolveDatabase extends Dexie {
   resolutions!: Table<Resolution, string>
   entries!: Table<ProgressEntry, string>
   habits!: Table<Habit, string>
   checkIns!: Table<CheckIn, string>
+  reviews!: Table<ResolutionReview, string>
 
   constructor() {
     super('resolve-database')
@@ -14,6 +15,13 @@ export class ResolveDatabase extends Dexie {
       entries: 'id, resolutionId, date',
       habits: 'id, archived, resolutionId',
       checkIns: 'id, &[habitId+date], habitId, date',
+    })
+    this.version(2).stores({
+      resolutions: 'id, archived, deadline',
+      entries: 'id, resolutionId, date',
+      habits: 'id, archived, resolutionId',
+      checkIns: 'id, &[habitId+date], habitId, date',
+      reviews: 'id, date',
     })
   }
 }

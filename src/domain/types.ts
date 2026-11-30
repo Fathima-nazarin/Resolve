@@ -6,3 +6,5 @@ export type ProgressEntry = { id: string; resolutionId: string; value: number; d
 export type Habit = { id: string; title: string; description: string; resolutionId?: string; archived: boolean; createdAt: string; updatedAt: string }
 export type CheckIn = { id: string; habitId: string; date: string; createdAt: string }
 export type ResolutionDraft = Omit<Resolution, 'id' | 'archived' | 'createdAt' | 'updatedAt'>
+
+export type ResolutionReview = { id: string; date: string; rating: number; reflection: string; nextStep: string; createdAt: string; updatedAt: string }

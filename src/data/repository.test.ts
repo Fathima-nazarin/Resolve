@@ -23,6 +23,13 @@ describe('repository persistence rules', () => {
     await repository.setCheckIn(habitId, '2026-11-26', false)
     expect(await repository.checkIns()).toHaveLength(0)
   })
+  it('saves one resolution reflection per day and validates its rating', async () => {
+    await repository.saveReview({ date: '2026-11-28', rating: 3, reflection: 'Finding my rhythm', nextStep: 'Read ten pages' })
+    await repository.saveReview({ date: '2026-11-28', rating: 4, reflection: 'Better this week', nextStep: 'Keep going' })
+    expect(await db.reviews.count()).toBe(1)
+    expect(await repository.latestReview()).toMatchObject({ rating: 4, reflection: 'Better this week' })
+    await expect(repository.saveReview({ date: '2026-11-28', rating: 6, reflection: '', nextStep: '' })).rejects.toThrow()
+  })
   it('deleting a resolution removes entries and unlinks, but keeps, habits', async () => {
     const resolutionId = await repository.saveResolution({ title: 'Run', description: '', category: '', target: 10, unit: 'km', startDate: '2026-01-01', deadline: '2026-12-31' })
     await repository.saveEntry({ resolutionId, value: 2, date: '2026-01-02', note: '' })

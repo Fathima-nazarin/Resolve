@@ -1,8 +1,8 @@
 # Resolve
 
-Resolve is a local-first tracker for measurable New Year resolutions and daily habits. Record progress toward goals, keep dated entries, and check off daily habits in one place.
+Resolve is a local-first New Year resolution companion. Track measurable goals and daily habits, reflect on progress through recurring check-ins, and get gentle encouragement from Glop, the pixel-art FOSSSoC mascot.
 
-Resolve is currently a contribution-oriented development version and is not intended for production use.
+Resolve is currently a contribution-oriented competition build. The local-first app is a foundation for a later community release; background reminders, cross-device sync, and server-backed features are not included in this competition version.
 
 ## Features
 
@@ -11,6 +11,10 @@ Resolve is currently a contribution-oriented development version and is not inte
 - Create, edit, archive, restore, and delete daily habits, optionally linked to a resolution.
 - Check off or undo a habit once per local calendar day.
 - Store application data locally in the browser with IndexedDB.
+- Save personal progress reviews with a 1–5 rating, reflection, and next small step.
+- Show Glop throughout the experience and in browser notifications.
+- Offer a weekly check-in reminder when the app is opened (with notification permission); browsers do not deliver these reminders while the app is closed in this local-only build.
+- Keep the competition version local-first, without accounts, a server, or cloud sync.
 
 ## Tech stack
 
@@ -55,7 +59,7 @@ Resolve stores records in IndexedDB in the current browser profile. Data remains
 
 ## Contributing
 
-Resolve is part of FOSSSoC-S1. See CONTRIBUTING.md for project conventions, setup, and the pull request workflow. Browse the GitHub Issues tab for individual bug descriptions and contribution tasks. Discuss scope in an issue before making broad changes, and include tests for changes to calculations, persistence, or user workflows.
+Resolve is part of FOSSSoC-S1. See CONTRIBUTING.md for project conventions, setup, contributor recognition, and the pull request workflow. See DCO.md for the contribution sign-off, CONTRIBUTORS.md for recognition, and BRANDING.md for mascot and brand usage notes. Browse the GitHub Issues tab for individual bug descriptions and contribution tasks. Discuss scope in an issue before making broad changes, and include tests for changes to calculations, persistence, or user workflows.
 
 ### Known Bugs & Contribution Opportunities
 
@@ -65,9 +69,21 @@ Participants can also propose new features and improvements by opening GitHub is
 
 See the GitHub Issues tab for individual bug descriptions. Issue descriptions explain the observed behavior; investigate the code and tests before proposing a change.
 
-## License
+## Copyright and license
 
-Resolve is licensed under the MIT License. See LICENSE.
+Copyright © 2026 FOSS TKMCE and the respective contributors. Resolve software is licensed under the MIT License; see `LICENSE`. Contributors retain copyright in their original contributions and submit them for distribution under the project license. The repository uses the Developer Certificate of Origin (DCO), not a blanket copyright assignment. Project names, logos, and mascot artwork may have separate rights; see `BRANDING.md` and preserve asset attributions. Competition awards and contributor recognition are administered separately from copyright ownership.
+
+## Expanded companion features
+
+- **Glop Coach** (`#/coach`) provides category-aware, non-medical habit-building suggestions for health, fitness, nutrition, hydration, learning, and productivity goals. Advice is deterministic and works offline; it is not an AI service.
+- **Insights** (`#/insights`) summarizes recent habit check-ins, today's completion, resolution count, and reflection ratings from local records.
+- **Settings & privacy** (`#/settings`) lets users configure the in-app reminder cadence, request browser notification permission, export a JSON backup, and merge a backup into the current local database.
+- Reminder cadence defaults to seven days and can be set to 3, 7, 14, or 30 days. Browser delivery still depends on opening the app; reliable closed-app scheduling requires a hosted service worker/push backend and is intentionally deferred.
+- Backup import merges records by ID; it does not erase unrelated local records. Export backups may contain personal reflections, so store them securely.
+
+## Community-release roadmap
+
+The competition build remains local-first. Optional account-based cloud sync, cross-device conflict resolution, server-scheduled push notifications, and hosted AI coaching are not activated here. Those require an explicitly designed backend, authentication, consent, retention policy, and security review before public deployment.
 
 ---
 
@@ -88,7 +104,7 @@ This repository is an official project for **FOSSSoC Season 1 (December Phase: D
 ### 2. How to Submit Your Solution
 1. Fork this repository to your personal GitHub account.
 2. Create a descriptive branch from `main` (e.g., `fix/habit-streak-reset`).
-3. Verify all checks locally (`npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`, `npm run build`).
+3. Verify checks locally (`npm run lint`, `npm run typecheck`, `npm test`, `npm run build`).
 4. Open a Pull Request targeting `main` of `tkmfoss/Resolve`.
 5. 🔗 **CRITICAL:** Include `Fixes #<issue_number>` in your pull request description (e.g., `Fixes #1`). This automatically links the issue, closes it upon merge, and ensures the automated leaderboard tracks your score!
 

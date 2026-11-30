@@ -1,5 +1,5 @@
 import { db, createId } from './database'
-import type { CheckIn, Habit, ProgressEntry, Resolution, ResolutionDraft } from '../domain/types'
+import type { CheckIn, Habit, ProgressEntry, Resolution, ResolutionDraft, ResolutionReview } from '../domain/types'
 import { isFutureDate, isValidDateString } from '../domain/dates'
 
 const timestamp = () => new Date().toISOString()
@@ -9,6 +9,17 @@ export const repository = {
   entries: () => db.entries.toArray(),
   habits: () => db.habits.toArray(),
   checkIns: () => db.checkIns.toArray(),
+  latestReview: () => db.reviews.orderBy('date').last(),
+  reviews: () => db.reviews.orderBy('date').reverse().toArray(),
+  async saveReview(draft: Pick<ResolutionReview, 'date' | 'rating' | 'reflection' | 'nextStep'>) {
+    if (!isValidDateString(draft.date) || isFutureDate(draft.date)) throw new Error('Enter a valid check-in date that is not in the future.')
+    if (!Number.isInteger(draft.rating) || draft.rating < 1 || draft.rating > 5) throw new Error('Choose a rating from 1 to 5.')
+    const existing = await db.reviews.where('date').equals(draft.date).first()
+    const now = timestamp()
+    const record: ResolutionReview = { ...draft, id: existing?.id ?? createId(), createdAt: existing?.createdAt ?? now, updatedAt: now }
+    await db.reviews.put(record)
+    return record.id
+  },
   async saveResolution(draft: ResolutionDraft, id?: string): Promise<string> {
     if (!draft.title.trim()) throw new Error('Resolution title cannot be blank.')
     const now = timestamp()
