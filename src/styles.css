@@ -13,7 +13,7 @@
   --primary: #254d3e;
   --primary-soft: #dde8df;
   --ink: #222622;
-  --nav: #252525;
+  --nav: #282928;
   --muted: #747a73;
   --line: #e5e6df;
   --line-strong: #d7dad2;
@@ -138,7 +138,7 @@ a { color: inherit; }
 .danger-zone .text-action { color: var(--danger); }
 .error-message { border-radius: 8px; background: #fbefed; padding: 10px 12px; color: #963c32; font-size: 11px; }
 .check-history-note { margin-top: 25px; border-top: 1px solid var(--line); padding-top: 14px; color: #858a82; font-size: 10px; }
-.dark-theme { --canvas:#171d19; --surface:#222a24; --primary:#8ec0a3; --primary-soft:#2d4034; --ink:#e7eee8; --nav: #e0e0e0;--line:#364039; --line-strong:#465349; color:#e7eee8; }
+.dark-theme { --canvas:#111613; --surface:#222a24; --primary:#8ec0a3; --primary-soft:#2d4034; --ink:#e7eee8; --nav: #e0e0e0;--line:#364039; --line-strong:#465349; color:#e7eee8; }
 .dark-theme .sidebar,.dark-theme .mobile-header { background:#1c231e; border-color:var(--line); }
 .dark-theme .surface-panel,.dark-theme .record-card,.dark-theme .content-section,.dark-theme .field input,.dark-theme .field textarea,.dark-theme .field select { background:var(--surface); color:var(--ink); border-color:var(--line); }
 .dark-theme .page-title,.dark-theme .detail-heading h1,.dark-theme .resolution-row-title,.dark-theme .record-title,.dark-theme .section-title,.dark-theme .habit-row,.dark-theme .entry-amount { color:var(--ink); }
