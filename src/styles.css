@@ -54,7 +54,7 @@ a { color: inherit; }
 .button-primary { background: var(--primary); color: white; }
 .button-primary:hover { background: #1d4033; }
 .button-primary:disabled { cursor: wait; opacity: .65; }
-.button-secondary { border-color: var(--line-strong); background: var(--surface); color: #424a43; }
+.button-secondary { border-color: var(--line-strong); background: var(--surface); color: var(--ink); border-color: var(--muted); }
 .button-secondary:hover { border-color: #bec7bd; background: #fafbf9; }
 .field { display: flex; flex-direction: column; gap: 6px; color: #60675f; font-size: 11px; font-weight: 600; }
 .field input, .field textarea, .field select { width: 100%; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; padding: 10px 11px; color: var(--ink); font-size: 13px; font-weight: 450; transition: border-color .15s, box-shadow .15s; }
