@@ -26,7 +26,6 @@ export function Dashboard() {
   }
   const active = resolutions.filter(r => !r.archived && !isResolutionComplete(r, entries.filter(e => e.resolutionId === r.id)))
   const completed = resolutions.filter(r => !r.archived && isResolutionComplete(r, entries.filter(e => e.resolutionId === r.id)))
-  const totalresolution = resolutions.filter(r => !isResolutionComplete(r, entries.filter(e => e.resolutionId === r.id))).length
   const displayedToday = new Date().toISOString().slice(0, 10)
   return <section><div className="dashboard-header"><div><p className="dashboard-date">{format(parseISO(displayedToday), 'EEEE, MMMM d')}</p><h1 className="page-title">Today</h1></div><span className="status-pill">{active.length} {active.length==1? 'active resolution':'active resolutions'}</span></div>{error && <ErrorMessage>{error}</ErrorMessage>}
     <ResolutionCheckIn />
