@@ -144,6 +144,9 @@ a { color: inherit; }
 .dark-theme .field > span { color:#f5f4ef; }
 .dark-theme .progress-summary { background:#202b23; border-color:#3d5143; }
 .dark-theme .progress-track { background:#39433b; }
+.main-content{background-color: var(--canvas);}
+.workspace{background-color: var(--canvas);}
+
 .dark-theme .text-action,.dark-theme .detail-deadline,.dark-theme .record-meta,.dark-theme .entry-date,.dark-theme .entry-note,.dark-theme .panel-kicker { color:#adb8ae; }
 .dark-theme .list-empty { background:#222a24; border-color:#465349; color:#bac4ba; }
 
